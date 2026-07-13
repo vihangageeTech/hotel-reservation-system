@@ -3,11 +3,10 @@ package com.hotel.booking.controller;
 import com.hotel.booking.domain.Room;
 import com.hotel.booking.dto.response.RoomResponse;
 import com.hotel.booking.service.RoomService;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -26,4 +25,12 @@ public class RoomController {
 
         return ResponseEntity.ok(rooms);
     }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<RoomResponse> getRoomById(@PathVariable Long id) {
+        return ResponseEntity.ok(RoomResponse.from(roomService.getById(id)));
+    }
+
+
+
 }

@@ -1,5 +1,0 @@
-package com.hotel.booking.exception;
-
-public class ResourceNotFound{
-
-}
