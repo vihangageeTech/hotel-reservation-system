@@ -1,11 +1,15 @@
 package com.hotel.booking.controller;
 
 import com.hotel.booking.domain.Room;
+import com.hotel.booking.dto.request.RoomRequest;
 import com.hotel.booking.dto.response.RoomResponse;
 import com.hotel.booking.service.RoomService;
+import jakarta.validation.Valid;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -31,6 +35,12 @@ public class RoomController {
         return ResponseEntity.ok(RoomResponse.from(roomService.getById(id)));
     }
 
+    @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<RoomResponse> createRoom(@Valid @RequestBody RoomRequest request) {
+        Room room = roomService.createRoom(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(RoomResponse.from(room));
+    }
 
 
 }

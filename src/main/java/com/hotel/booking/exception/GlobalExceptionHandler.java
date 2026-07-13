@@ -21,4 +21,15 @@ public class GlobalExceptionHandler {
                 new ErrorResponse(404,"Not Found",ex.getMessage())
         );
     }
+
+    @ExceptionHandler(DuplicateResourceException.class)
+    public ResponseEntity<ErrorResponse> handleDuplicateResources(ResourceNotFoundException ex
+            , HttpServletRequest req) {
+
+        log.info("Duplicate Resource {}: {}", req.getRequestURI(), ex.getMessage());
+
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(
+                new ErrorResponse(409,"Duplicate Resource", ex.getMessage())
+        );
+    }
 }
