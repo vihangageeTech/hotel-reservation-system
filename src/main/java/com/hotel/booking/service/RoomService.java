@@ -1,8 +1,11 @@
 package com.hotel.booking.service;
 
 import com.hotel.booking.domain.Room;
+import com.hotel.booking.dto.request.RoomRequest;
+import com.hotel.booking.exception.DuplicateResourceException;
 import com.hotel.booking.exception.ResourceNotFoundException;
 import com.hotel.booking.repository.RoomRepository;
+import com.sun.jdi.request.DuplicateRequestException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -29,6 +32,28 @@ public class RoomService {
     public Room getById(Long id) {
         return roomRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Room not found with id - " + id));
+    }
+
+    @Transactional
+    public Room createRoom(RoomRequest request) {
+
+        if (roomRepository.existsByRoomNumber(request.getRoomNumber())) {
+            throw new DuplicateResourceException(
+                    "Room number already exists" + request.getRoomNumber()
+            );
+        }
+
+        Room room = Room.builder()
+                .roomNumber(request.getRoomNumber())
+                .type(request.getType())
+                .pricePerNight(request.getPricePerNight())
+                .capacity(request.getCapacity())
+                .description(request.getDescription())
+                .build();
+        room = roomRepository.save(room);
+        log.info("Created Room No - {} | Type - {} ", room.getRoomNumber(), room.getType());
+
+        return room;
     }
 
 
