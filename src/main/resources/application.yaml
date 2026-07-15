@@ -21,3 +21,10 @@ spring:
     hibernate:
       ddl-auto: update
 
+keycloak:
+  admin:
+    client-id: user-provisioner-client
+    client-secret: Lw8e2MaAjoZfMq9mioO1a5NL0syr395x
+    realm: hotel-booking
+    server-url: http://localhost:9001
+
